@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Embarazo Adolescente: Información y Reflexión</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        nav {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        nav button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        nav button:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .section {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 2em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #764ba2;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        /* Forzar 4 columnas en pantallas amplias cuando se use la clase helper */
+        @media (min-width: 1024px) {
+            .info-grid.info-grid-4 {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+            transition: transform 0.3s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .stat-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            margin: 25px 0;
+            border-radius: 10px;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+        }
+
+        /* Estilos del juego */
+        .game-container {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        .game-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .stat-label {
+            font-weight: bold;
+            color: #764ba2;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+
+        .stat-bar {
+            background: #e0e0e0;
+            height: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+
+        .stat-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+
+        .game-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .action-btn {
+            background: white;
+            border: 3px solid #667eea;
+            padding: 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            font-size: 1em;
+        }
+
+        .action-btn:hover {
+            background: #667eea;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .action-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .game-log {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .log-entry {
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .resource-card {
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            padding: 25px;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .resource-card h4 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        /* Galería de imágenes */
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            margin: 20px 0 10px 0;
+        }
+
+        .image-item {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+            border: 1px solid rgba(0,0,0,0.06);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .image-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 24px rgba(0,0,0,0.16);
+        }
+
+        .image-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .image-caption {
+            padding: 10px 12px;
+            color: #444;
+            font-size: 0.95em;
+        }
+
+        .contact-info {
+            background: #fff;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        .day-counter {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .game-over {
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .restart-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+
+        .restart-btn:hover {
+            background: #218838;
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .section {
+                padding: 20px;
+            }
+
+            nav {
+                flex-direction: column;
+            }
+
+            nav button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌸 Embarazo Adolescente 🌸</h1>
+            <p class="subtitle">Información, reflexión y apoyo para tomar decisiones informadas</p>
+        </header>
+
+        <nav>
+            <button onclick="showSection('intro')">Introducción</button>
+            <button onclick="showSection('educacion')">Educación</button>
+            <button onclick="showSection('simulacion')">Simulación</button>
+            <button onclick="showSection('recursos')">Recursos</button>
+        </nav>
+
+        <!-- SECCIÓN INTRODUCCIÓN -->
+        <div id="intro" class="section active">
+            <h2>¿Qué es el Embarazo Adolescente?</h2>
+            <p style="font-size: 1.1em; margin-bottom: 20px;">
+                El embarazo adolescente ocurre cuando una persona menor de 20 años queda embarazada. Este fenómeno tiene implicaciones importantes en la salud física, emocional y el futuro de las y los adolescentes.
+            </p>
+
+            <div class="stat-box">
+                <h3>📊 Datos Importantes</h3>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>Cada año, aproximadamente 12 millones de adolescentes entre 15 y 19 años dan a luz en países en desarrollo</li>
+                    <li>En América Latina, la tasa de embarazo adolescente es la segunda más alta del mundo</li>
+                    <li>El 95% de los embarazos adolescentes ocurren en países en desarrollo</li>
+                    <li>Solo el 30% de las adolescentes embarazadas continúa con sus estudios</li>
+                </ul>
+            </div>
+
+            <h3>🔍 Causas Principales</h3>
+            <div class="info-grid info-grid-4">
+                <div class="info-card">
+                    <h4>🚫 Falta de Educación Sexual</h4>
+                    <p>Desconocimiento sobre métodos anticonceptivos y prevención del embarazo.</p>
+                </div>
+                <div class="info-card">
+                    <h4>👨‍👩‍👧 Factores Familiares</h4>
+                    <p>Falta de comunicación familiar y ausencia de orientación sobre sexualidad.</p>
+                </div>
+                <div class="info-card">
+                    <h4>🌍 Factores Socioculturales</h4>
+                    <p>Presión social, normas culturales y limitado acceso a servicios de salud.</p>
+                </div>
+                <div class="info-card">
+                    <h4>💔 Factores Emocionales</h4>
+                    <p>Búsqueda de afecto, baja autoestima y relaciones desiguales de poder.</p>
+                </div>
+            </div>
+
+            <h3>⚠️ Consecuencias del Embarazo Adolescente</h3>
+            <div class="info-grid info-grid-4">
+                <div class="info-card">
+                    <h4>🏥 Salud Física</h4>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Mayor riesgo de complicaciones durante el embarazo</li>
+                        <li>Parto prematuro y bajo peso del bebé</li>
+                        <li>Mayor mortalidad materna e infantil</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h4>🧠 Salud Emocional</h4>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Estrés, ansiedad y depresión</li>
+                        <li>Aislamiento social</li>
+                        <li>Pérdida de la adolescencia</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h4>📚 Educación</h4>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Interrupción o abandono escolar</li>
+                        <li>Limitación de oportunidades educativas</li>
+                        <li>Menor desarrollo profesional</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h4>💰 Economía</h4>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Dificultad para encontrar empleo</li>
+                        <li>Dependencia económica</li>
+                        <li>Ciclo de pobreza</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>🖼️ Vínculos relacionados</h3>
+            <!--
+                Reemplaza los src por tus imágenes locales si quieres (por ejemplo, coloca archivos en pruebas/img y usa rutas relativas):
+                <img src="img/educacion.jpg" alt="Educación sexual" />
+            -->
+            <div class="image-gallery">
+                <a class="image-item" href="https://www.unicef.org/peru/media/17451/file" target="_blank" rel="noopener noreferrer">
+                    <img src="educacion_sexual.webp" alt="Educación sexual" />
+                    <div class="image-caption">Educación sexual integral y acceso a información.</div>
+                </a>
+                <a class="image-item" href="https://www.gob.pe/555-recibir-informacion-y-orientacion-en-salud" target="_blank" rel="noopener noreferrer">
+                    <img src="atencion_paciente.png" alt="Consulta médica" />
+                    <div class="image-caption">Acompañamiento y orientación en servicios de salud.</div>
+                </a>
+                <a class="image-item" href="https://www.gob.pe/inabif" target="_blank" rel="noopener noreferrer">
+                    <img src="inabif.avif" alt="Apoyo familiar" />
+                    <div class="image-caption">Redes de apoyo familiar y comunitario.</div>
+                </a>
+            </div>
+        </div>
+
+        <!-- SECCIÓN EDUCACIÓN -->
+        <div id="educacion" class="section">
+            <h2>📖 Recursos Educativos</h2>
+            
+            <h3>🎥 Video Educativo: Embarazo Adolescente</h3>
+            <div class="video-container">
+                <iframe src="https://www.youtube-nocookie.com/embed/E9sJ4fr4jb8"
+                        title="Embarazo adolescente - video educativo"
+                        frameborder="0"
+                        loading="lazy"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen>
+                </iframe>
+            </div>
+            <p style="margin-top:8px; text-align:center;">
+                <a href="https://www.youtube.com/watch?v=E9sJ4fr4jb8" target="_blank" rel="noopener noreferrer">Ver en YouTube</a>
+            </p>
+
+            <h3>🛡️ Prevención del Embarazo Adolescente</h3>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h4>📚 Educación Sexual Integral</h4>
+                    <p>Recibir información completa y científica sobre sexualidad, reproducción y métodos anticonceptivos desde temprana edad.</p>
+                </div>
+                <div class="info-card">
+                    <h4>💊 Métodos Anticonceptivos</h4>
+                    <p>Conocer y tener acceso a diversos métodos: preservativos, anticonceptivos orales, inyectables, implantes y DIU.</p>
+                </div>
+                <div class="info-card">
+                    <h4>🗣️ Comunicación Abierta</h4>
+                    <p>Mantener diálogo honesto con padres, tutores y profesionales de la salud sobre dudas y decisiones.</p>
+                </div>
+                <div class="info-card">
+                    <h4>✨ Proyecto de Vida</h4>
+                    <p>Desarrollar metas personales, educativas y profesionales que motiven a postergar la maternidad/paternidad.</p>
+                </div>
+            </div>
+
+            <div class="stat-box">
+                <h3>💡 ¿Sabías qué?</h3>
+                <p style="margin-top: 10px;">
+                    Las adolescentes que continúan su educación tienen menos probabilidades de quedar embarazadas. 
+                    La educación no solo proporciona conocimiento, sino también empoderamiento y mejores oportunidades 
+                    de vida para tomar decisiones informadas sobre su futuro.
+                </p>
+            </div>
+
+            <h3>🏥 Riesgos para la Salud</h3>
+            <p style="margin-bottom: 20px;">El cuerpo de una adolescente aún está en desarrollo, lo que puede generar complicaciones:</p>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h4>Para la madre adolescente:</h4>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Hipertensión y preeclampsia</li>
+                        <li>Anemia</li>
+                        <li>Desproporción cefalopélvica</li>
+                        <li>Complicaciones en el parto</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h4>Para el bebé:</h4>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Bajo peso al nacer</li>
+                        <li>Parto prematuro</li>
+                        <li>Mayor riesgo de mortalidad</li>
+                        <li>Problemas de desarrollo</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN SIMULACIÓN -->
+        <div id="simulacion" class="section">
+            <h2>🎮 Simulación: Un Día en la Vida</h2>
+            <p style="margin-bottom: 20px; font-size: 1.1em;">
+                Esta simulación te permite experimentar los desafíos diarios de cuidar a un bebé siendo adolescente. 
+                Cada decisión afecta tu bienestar y el del bebé. ¿Podrás mantener el equilibrio?
+            </p>
+
+            <div class="game-container">
+                <div class="day-counter">Día: <span id="day">1</span></div>
+                
+                <div class="game-stats">
+                    <div class="stat">
+                        <div class="stat-label">👶 Salud del Bebé</div>
+                        <div class="stat-bar">
+                            <div class="stat-fill" id="baby-health" style="width: 100%">100%</div>
+                        </div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label">😊 Tu Bienestar</div>
+                        <div class="stat-bar">
+                            <div class="stat-fill" id="wellbeing" style="width: 100%">100%</div>
+                        </div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label">📚 Estudios</div>
+                        <div class="stat-bar">
+                            <div class="stat-fill" id="studies" style="width: 100%">100%</div>
+                        </div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label">💰 Dinero</div>
+                        <div class="stat-bar">
+                            <div class="stat-fill" id="money" style="width: 100%">$100</div>
+                        </div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label">😴 Energía</div>
+                        <div class="stat-bar">
+                            <div class="stat-fill" id="energy" style="width: 100%">100%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="game-actions" class="game-actions">
+                    <button class="action-btn" onclick="feedBaby()">
+                        🍼 Alimentar al bebé<br>
+                        <small>-$5 | -10 energía</small>
+                    </button>
+                    <button class="action-btn" onclick="changeDiaper()">
+                        🧷 Cambiar pañal<br>
+                        <small>-$3 | -5 energía</small>
+                    </button>
+                    <button class="action-btn" onclick="study()">
+                        📖 Estudiar<br>
+                        <small>-15 energía</small>
+                    </button>
+                    <button class="action-btn" onclick="rest()">
+                        😴 Descansar<br>
+                        <small>+30 energía</small>
+                    </button>
+                    <button class="action-btn" onclick="work()">
+                        💼 Trabajar<br>
+                        <small>+$30 | -25 energía</small>
+                    </button>
+                    <button class="action-btn" onclick="doctor()">
+                        🏥 Visita médica<br>
+                        <small>-$20 | +20 salud bebé</small>
+                    </button>
+                </div>
+
+                <button class="action-btn" onclick="nextDay()" style="margin-top: 20px; background: #28a745; color: white; border-color: #28a745;">
+                    ⏭️ Siguiente Día
+                </button>
+
+                <div class="game-log" id="game-log">
+                    <div class="log-entry">¡Bienvenido/a! Comienza tu día cuidando al bebé. Recuerda balancear todas tus responsabilidades.</div>
+                </div>
+
+                <div id="game-over-message" class="game-over" style="display: none;">
+                    <h3>🎯 Simulación Finalizada</h3>
+                    <p id="final-message"></p>
+                    <button class="restart-btn" onclick="resetGame()">🔄 Reiniciar Simulación</button>
+                </div>
+            </div>
+
+            <div class="stat-box" style="margin-top: 30px;">
+                <h3>🤔 Reflexión</h3>
+                <p>Esta simulación simplificada solo muestra una pequeña parte de los desafíos reales. En la vida real:</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>Los bebés requieren atención las 24 horas del día, todos los días</li>
+                    <li>Los gastos son mucho mayores y constantes</li>
+                    <li>El impacto emocional y físico es significativo</li>
+                    <li>Las oportunidades educativas y laborales se ven muy limitadas</li>
+                    <li>La libertad personal se reduce considerablemente</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SECCIÓN RECURSOS -->
+        <div id="recursos" class="section">
+            <h2>🆘 Recursos y Ayuda</h2>
+            <p style="font-size: 1.1em; margin-bottom: 30px;">
+                Si estás embarazada, conoces a alguien que lo está, o simplemente necesitas información, 
+                estos recursos pueden ayudarte:
+            </p>
+
+            <h3>📞 Líneas de Ayuda</h3>
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <h4>🏥 Línea 113 - Salud</h4>
+                    <div class="contact-info">
+                        <p><strong>Teléfono:</strong> 113 (Perú)</p>
+                        <p><strong>Servicio:</strong> Orientación en salud, información sobre servicios de salud sexual y reproductiva</p>
+                        <p><strong>Disponibilidad:</strong> 24 horas</p>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <h4>💜 Línea 100</h4>
+                    <div class="contact-info">
+                        <p><strong>Teléfono:</strong> 100 (Perú)</p>
+                        <p><strong>Servicio:</strong> Orientación sobre violencia familiar y abuso sexual</p>
+                        <p><strong>Disponibilidad:</strong> 24 horas, gratuita</p>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <h4>🌐 INPPARES</h4>
+                    <div class="contact-info">
+                        <p><strong>Web:</strong> www.inppares.org</p>
+                        <p><strong>Servicio:</strong> Información sobre planificación familiar, salud sexual y reproductiva</p>
+                        <p><strong>Centros:</strong> Múltiples ubicaciones en Perú</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3>🏢 Instituciones de Apoyo</h3>
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <h4>🏥 Ministerio de Salud (MINSA)</h4>
+                    <div class="contact-info">
+                        <p>Ofrece servicios gratuitos de salud sexual y reproductiva en todos los establecimientos de salud públicos.</p>
+                        <p><strong>Web:</strong> www.gob.pe/minsa</p>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <h4>👨‍👩‍👧 MIMP - Programa Aurora</h4>
+                    <div class="contact-info">
+                        <p>Atención integral frente a violencia contra las mujeres y los integrantes del grupo familiar.</p>
+                        <p><strong>Web:</strong> www.gob.pe/mimp</p>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <h4>📚 UNFPA Perú</h4>
+                    <div class="contact-info">
+                        <p>Fondo de Población de las Naciones Unidas. Información y recursos sobre salud sexual y reproductiva.</p>
+                        <p><strong>Web:</strong> peru.unfpa.org</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3>📱 Recursos Digitales</h3>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h4>🌐 Educación Sexual</h4>
+                    <p><strong>Planned Parenthood en Español:</strong><br>
+                    www.plannedparenthood.org/es<br>
+                    Información confiable sobre salud sexual, anticonceptivos y más.</p>
+                </div>
+                <div class="info-card">
+                    <h4>📖 UNICEF</h4>
+                    <p><strong>Web:</strong> www.unicef.org/peru<br>
+                    Recursos sobre derechos de la infancia y adolescencia, incluyendo información sobre embarazo adolescente.</p>
+                </div>
+                <div class="info-card">
+                    <h4>💻 OMS - Salud del Adolescente</h4>
+                    <p><strong>Web:</strong> www.who.int<br>
+                    Información basada en evidencia sobre salud reproductiva y adolescente.</p>
+                </div>
+                <div class="info-card">
+                    <h4>🎓 Aprendo en Casa</h4>
+                    <p><strong>Web:</strong> aprendoencasa.pe<br>
+                    Recursos educativos del MINEDU, incluyendo educación sexual integral.</p>
+                </div>
+            </div>
+
+            <div class="stat-box">
+                <h3>⚠️ Importante</h3>
+                <p style="margin-top: 10px;">
+                    <strong>Si eres víctima de violencia sexual o te encuentras en una situación de riesgo, 
+                    busca ayuda inmediatamente llamando al 100 o acudiendo a la comisaría más cercana.</strong>
+                </p>
+                <p style="margin-top: 10px;">
+                    Recuerda que tienes derecho a:
+                </p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>Recibir atención médica gratuita y confidencial</li>
+                    <li>Acceder a información sobre salud sexual y reproductiva</li>
+                    <li>Continuar con tu educación</li>
+                    <li>Tomar decisiones informadas sobre tu cuerpo y tu vida</li>
+                    <li>Recibir apoyo psicológico y social</li>
+                </ul>
+            </div>
+
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 10px; margin-top: 30px; text-align: center;">
+                <h3 style="color: white; border: none;">💪 Recuerda</h3>
+                <p style="font-size: 1.2em; margin-top: 15px;">
+                    No estás solo/a. Hay personas e instituciones dispuestas a ayudarte. 
+                    Tomar decisiones informadas sobre tu salud sexual y reproductiva es tu derecho.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Función para mostrar secciones
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+        }
+
+        // Variables del juego
+        let gameState = {
+            day: 1,
+            babyHealth: 100,
+            wellbeing: 100,
+            studies: 100,
+            money: 100,
+            energy: 100,
+            gameOver: false
+        };
+
+        function updateDisplay() {
+            document.getElementById('day').textContent = gameState.day;
+            document.getElementById('baby-health').style.width = gameState.babyHealth + '%';
+            document.getElementById('baby-health').textContent = gameState.babyHealth + '%';
+            document.getElementById('wellbeing').style.width = gameState.wellbeing + '%';
+            document.getElementById('wellbeing').textContent = gameState.wellbeing + '%';
+            document.getElementById('studies').style.width = gameState.studies + '%';
+            document.getElementById('studies').textContent = gameState.studies + '%';
+            document.getElementById('money').style.width = Math.min(100, gameState.money) + '%';
+            document.getElementById('money').textContent = '$' + gameState.money;
+            document.getElementById('energy').style.width = gameState.energy + '%';
+            document.getElementById('energy').textContent = gameState.energy + '%';
+        }
+
+        function addLog(message) {
+            const log = document.getElementById('game-log');
+            const entry = document.createElement('div');
+            entry.className = 'log-entry';
+            entry.textContent = message;
+            log.insertBefore(entry, log.firstChild);
+            
+            if (log.children.length > 5) {
+                log.removeChild(log.lastChild);
+            }
+        }
+
+        function checkGameOver() {
+            if (gameState.gameOver) return;
+
+            if (gameState.babyHealth <= 0) {
+                gameState.gameOver = true;
+                showGameOver('El bebé enfermó gravemente por falta de cuidados. En la vida real, esto representa el nivel de responsabilidad que requiere cuidar a un ser humano.');
+            } else if (gameState.wellbeing <= 0) {
+                gameState.gameOver = true;
+                showGameOver('Tu bienestar emocional llegó a un punto crítico. Esto refleja cómo el embarazo adolescente puede afectar profundamente la salud mental.');
+            } else if (gameState.studies <= 0) {
+                gameState.gameOver = true;
+                showGameOver('Abandonaste tus estudios. Muchas adolescentes embarazadas enfrentan esta dura realidad, limitando sus oportunidades futuras.');
+            } else if (gameState.money < 0) {
+                gameState.gameOver = true;
+                showGameOver('Te quedaste sin dinero. La crianza requiere recursos económicos constantes que son difíciles de obtener siendo adolescente.');
+            } else if (gameState.day >= 30) {
+                showGameOver('¡Completaste 30 días! Has experimentado una pequeña muestra de los desafíos diarios. La realidad es que estos desafíos continúan por años.');
+            }
+        }
+
+        function showGameOver(message) {
+            document.getElementById('final-message').textContent = message;
+            document.getElementById('game-over-message').style.display = 'block';
+            document.getElementById('game-actions').style.display = 'none';
+        }
+
+        function feedBaby() {
+            if (gameState.gameOver || gameState.energy < 10 || gameState.money < 5) {
+                addLog('❌ No puedes alimentar al bebé ahora (necesitas $5 y 10 de energía)');
+                return;
+            }
+            gameState.money -= 5;
+            gameState.energy -= 10;
+            gameState.babyHealth = Math.min(100, gameState.babyHealth + 15);
+            addLog('🍼 Alimentaste al bebé (+15 salud bebé)');
+            updateDisplay();
+        }
+
+        function changeDiaper() {
+            if (gameState.gameOver || gameState.energy < 5 || gameState.money < 3) {
+                addLog('❌ No puedes cambiar el pañal ahora (necesitas $3 y 5 de energía)');
+                return;
+            }
+            gameState.money -= 3;
+            gameState.energy -= 5;
+            gameState.babyHealth = Math.min(100, gameState.babyHealth + 10);
+            addLog('🧷 Cambiaste el pañal (+10 salud bebé)');
+            updateDisplay();
+        }
+
+        function study() {
+            if (gameState.gameOver || gameState.energy < 15) {
+                addLog('❌ No tienes energía para estudiar (necesitas 15 de energía)');
+                return;
+            }
+            gameState.energy -= 15;
+            gameState.studies = Math.min(100, gameState.studies + 20);
+            gameState.wellbeing -= 5;
+            addLog('📖 Estudiaste un poco (+20 estudios, -5 bienestar)');
+            updateDisplay();
+        }
+
+        function rest() {
+            if (gameState.gameOver) return;
+            gameState.energy = Math.min(100, gameState.energy + 30);
+            gameState.wellbeing = Math.min(100, gameState.wellbeing + 10);
+            gameState.babyHealth -= 10;
+            gameState.studies -= 5;
+            addLog('😴 Descansaste (+30 energía, pero el bebé requirió atención)');
+            updateDisplay();
+        }
+
+        function work() {
+            if (gameState.gameOver || gameState.energy < 25) {
+                addLog('❌ No tienes energía para trabajar (necesitas 25 de energía)');
+                return;
+            }
+            gameState.energy -= 25;
+            gameState.money += 30;
+            gameState.studies -= 10;
+            gameState.wellbeing -= 10;
+            gameState.babyHealth -= 15;
+            addLog('💼 Trabajaste (+$30, pero descuidaste otras áreas)');
+            updateDisplay();
+        }
+
+        function doctor() {
+            if (gameState.gameOver || gameState.money < 20) {
+                addLog('❌ No tienes dinero para la visita médica (necesitas $20)');
+                return;
+            }
+            gameState.money -= 20;
+            gameState.babyHealth = Math.min(100, gameState.babyHealth + 20);
+            gameState.wellbeing = Math.min(100, gameState.wellbeing + 10);
+            addLog('🏥 Visitaste al doctor (+20 salud bebé, +10 bienestar)');
+            updateDisplay();
+        }
+
+        function nextDay() {
+            if (gameState.gameOver) return;
+            
+            gameState.day++;
+            gameState.energy = Math.max(0, gameState.energy - 10);
+            gameState.babyHealth = Math.max(0, gameState.babyHealth - 10);
+            gameState.wellbeing = Math.max(0, gameState.wellbeing - 5);
+            gameState.studies = Math.max(0, gameState.studies - 5);
+            gameState.money -= 10;
+            
+            addLog('⏭️ Día ' + gameState.day + ': Los gastos y el cansancio continúan...');
+            updateDisplay();
+            checkGameOver();
+        }
+
+        function resetGame() {
+            gameState = {
+                day: 1,
+                babyHealth: 100,
+                wellbeing: 100,
+                studies: 100,
+                money: 100,
+                energy: 100,
+                gameOver: false
+            };
+            
+            document.getElementById('game-over-message').style.display = 'none';
+            document.getElementById('game-actions').style.display = 'grid';
+            document.getElementById('game-log').innerHTML = '<div class="log-entry">¡Bienvenido/a! Comienza tu día cuidando al bebé. Recuerda balancear todas tus responsabilidades.</div>';
+            
+            updateDisplay();
+        }
+
+        // Inicializar el juego
+        updateDisplay();
+    </script>
+</body>
+</html>
